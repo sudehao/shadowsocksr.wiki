@@ -38,8 +38,8 @@ LimitCORE=infinity
 LimitNOFILE=512000
 LimitNPROC=512000
 Type=simple
-WorkingDirectory=~~/usr/local/ssr~~
-ExecStart=/usr/bin/python ~~/usr/local/ssr/~~server.py m
+WorkingDirectory=/usr/local/ssr
+ExecStart=/usr/bin/python /usr/local/ssr/server.py m
 ExecReload=/bin/kill -s HUP $MAINPID
 ExecStop=/bin/kill -s TERM $MAINPID
 Restart=always
@@ -47,7 +47,11 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 ```
-根据自己的路径修改相应的地方
+根据自己的路径修改相应的地方[修改]：
+
+WorkingDirectory=[]
+
+ExecStart=/usr/bin/python []/server.py m
 
 #### 保存文件并刷新守护进程：
 ```
