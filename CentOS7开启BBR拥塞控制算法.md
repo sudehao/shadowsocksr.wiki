@@ -1,15 +1,23 @@
 ## 升级内核
-首先查看你的Linux内核版本。
+
 开启BBR拥塞控制算法的要求是Linux内核4.9以上版本，现在主流的Linux发行版内核还停留在2.x，我们需要先升级Linux内核版本。
+
+首先查看你的Linux内核版本。
 ```
 [root@centos-512mb-sfo2-01 ~]# uname -a
 Linux centos-512mb-sfo2-01 4.12.1-1.el7.elrepo.x86_64 #1 SMP Thu Jul 13 07:25:32 EDT 2017 x86_64 x86_64 x86_64 GNU/Linux
 ```
 
 首先，我们需要增加一个 ELRepo 源。
+
 首先，让我们添加 ELRepo GPG key：
 ```
 rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
+```
+
+添加源：
+```
+rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-2.el7.elrepo.noarch.rpm
 ```
 
 安装 fastestmirror
